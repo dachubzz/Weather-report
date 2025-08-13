@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Field Weather Dashboard — POC</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="icon" href="assets/icon.png">
+  <!-- Leaflet map -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header class="banner">
+    <div class="brand">
+      <h1>Emergency Management</h1>
+      <p>A SoCalGas Department</p>
+    </div>
+    <div class="title">
+      <h2>Interactive Weather Notification (POC)</h2>
+      <p>Select a region to view current conditions, hourly, and 7‑day outlook.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="controls card">
+      <div class="control-row">
+        <label for="regionSelect">Region</label>
+        <select id="regionSelect"></select>
+        <button id="useLocationBtn" title="Use my location">Use my location</button>
+        <span class="ts" id="updatedTs" aria-live="polite"></span>
+      </div>
+      <div class="control-row">
+        <label for="unitsToggle">Units</label>
+        <select id="unitsToggle">
+          <option value="us">US (°F, mph)</option>
+          <option value="si">Metric (°C, km/h)</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <section class="card">
+        <h3>Map</h3>
+        <div id="map"></div>
+      </section>
+
+      <section class="card">
+        <h3>Current Snapshot</h3>
+        <div id="current" class="metrics"></div>
+      </section>
+    </section>
+
+    <section class="card">
+      <h3>Next 24 Hours</h3>
+      <canvas id="hourlyChart" height="120"></canvas>
+      <div class="legend-note">Temp, wind & precip probability for the next 24 hours.</div>
+    </section>
+
+    <section class="card">
+      <h3>7‑Day Outlook</h3>
+      <div id="daily" class="daily-grid"></div>
+    </section>
+
+    <section class="grid-2">
+      <section class="card">
+        <h3>Operational Risk Bands (Auto)</h3>
+        <div id="riskGrid" class="risk-grid"></div>
+        <small>Simple, illustrative banding based on forecast highs, wind, and precipitation. Customize in <code>script.js</code>.</small>
+      </section>
+
+      <section class="card">
+        <h3>Safety Notes</h3>
+        <ul class="notes">
+          <li><a target="_blank" href="https://www.weather.gov/safety/heat">Heat Safety</a></li>
+          <li><a target="_blank" href="https://www.weather.gov/safety/lightning">Lightning Safety</a></li>
+          <li><a target="_blank" href="https://www.weather.gov/safety/wind">High Wind Safety</a></li>
+          <li><a target="_blank" href="https://www.cdc.gov/disasters/snakebites.html">Rattlesnake Awareness</a></li>
+        </ul>
+        <p class="fineprint">Replace links with your company policies, playbooks, or LMS modules.</p>
+      </section>
+    </section>
+
+    <footer class="fineprint">
+      <p>Data source: <a target="_blank" href="https://open-meteo.com/">Open‑Meteo</a> (no API key). This is a proof‑of‑concept for internal evaluation.</p>
+      <p>Built for GitHub Pages: static HTML + JS, CORS‑friendly.</p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
